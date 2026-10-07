@@ -4,19 +4,25 @@
   "description": "",
   "main": "src/index.ts",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "api-bundle": "bun build src/desmos-api/index.ts --minify --outfile dist/desmos-api-bundle.js --target bun"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@oxc-project/types": "^0.152.0",
     "chokidar": "^4.0.3",
     "express": "^4.21.2",
+    "oxc-codegen": "^0.152.0",
+    "oxc-parser": "^0.151.0",
+    "oxc-walker": "^1.1.1",
     "tree-kill": "^1.2.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2",
     "ws": "^8.18.0"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.2",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.2",
     "@types/ws": "^8.5.13"

@@ -1,0 +1,7 @@
+[
+  [
+    "empty graph",
+    "import { desmos } from './dist/desmos-api-bundle.js';",
+    "{\"version\":11,\"randomSeed\":\"123\",\"graph\":{\"viewport\":{\"xmin\":-10,\"ymin\":-10,\"xmax\":10,\"ymax\":10},\"showGrid\":true,\"showXAxis\":true,\"showYAxis\":true,\"xAxisNumbers\":true,\"yAxisNumbers\":true,\"polarNumbers\":false,\"userLockedViewport\":false,\"squareAxes\":true},\"expressions\":{\"list\":[]},\"includeFunctionParametersInRandomSeed\":true,\"doNotMigrateMovablePointStyle\":true}"
+  ]
+]

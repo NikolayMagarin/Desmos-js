@@ -27,7 +27,8 @@ type DesmosApiCallMethodName =
   | 'condition'
   | 'call'
   | 'function'
-  | 'property';
+  | 'property'
+  | 'index';
 const DESMOS_API_PROVIDER_NAME = 'desmos';
 // const DESMOS_API_PROVIDER_NAME = '__desmos';
 // const DESMOS_API_PROVIDER_NAME = '__dm';
@@ -46,6 +47,7 @@ const DESMOS_API_CALL_METHOD_NAME_ALIAS: Record<
   call: 'cl',
   function: 'fn',
   property: 'pr',
+  index: 'ix',
 };
 
 export function compile(source: string, filename: string = 'index.ts') {
@@ -141,6 +143,8 @@ export function compile(source: string, filename: string = 'index.ts') {
             isDesmosMemberExpression(node)
           ) {
             this.replace(replaceDesmosMemberExpression(node));
+          } else if (isDesmosArrayIndexExpression(node)) {
+            this.replace(replaceDesmosArrayIndexExpression(node));
           }
           break;
 
@@ -575,6 +579,16 @@ function replaceDesmosMemberExpression(node: DesmosMemberExpression) {
   ]);
 }
 
+function isDesmosArrayIndexExpression(node: MemberExpression) {
+  return node.computed;
+}
+
+function replaceDesmosArrayIndexExpression(
+  node: MemberExpression & { computed: true },
+) {
+  return createDesmosApiCall('index', [node.property, node.object]);
+}
+
 function createDesmosApiCall(
   methodName: DesmosApiCallMethodName,
   args: CallExpression['arguments'],
@@ -616,31 +630,3 @@ function createDesmosApiCall(
 
   return node;
 }
-
-// console.log(
-//   compile(`
-
-// const result = -1;
-// const $a = Math.abs(result) + 1;
-// const $b = $a;
-// const $c = $b + 1;
-// const $b1 = ($a1 + $b1) * $c1;
-
-// const $d = $a + $b * $c;
-
-// const $t = $b ? $c : 0;
-
-// const $r = q.w.p.$f(2);
-
-// `),
-// );
-
-// console.log(
-//   compile(`
-
-// const $r = ($x) => $f(2, $a, [123, $x], $y);
-
-// const $sum = ($a, $b) => $a + $b;
-
-// `),
-// );

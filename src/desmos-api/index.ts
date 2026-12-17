@@ -23,7 +23,7 @@ export const desmos = {
   index: arrayIndexExpression,
   loop: () => {},
   action: () => {},
-  math: null,
+  math: math,
   scoped: withScope,
 };
 

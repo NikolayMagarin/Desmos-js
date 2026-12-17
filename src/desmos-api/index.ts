@@ -9,6 +9,7 @@ import { functionExpression } from './expression/function';
 import { arrayIndexExpression } from './expression/arrayindex';
 import { accessVariable } from './variable';
 import { withScope } from './builder/scoping';
+import { math } from './expression/math';
 
 export const desmos = {
   define: declareVariable,
@@ -20,11 +21,9 @@ export const desmos = {
   property: propertyExpression,
   function: functionExpression,
   index: arrayIndexExpression,
-  loop: () => {}, // "for" lists. Обрати внимание, что в for будут объявления переменных. Там будет localScope или типа того, как в функциях (но тщательно перепроверь, как работает localScope, я уже не помню). Причем в for можно объявить несколько переменных. Причем одна из переменных может быть параметрической (0 < t < 1)
-  math: {
-    sin() {},
-    cos() {},
-  },
+  loop: () => {},
+  action: () => {},
+  math: null,
   scoped: withScope,
 };
 

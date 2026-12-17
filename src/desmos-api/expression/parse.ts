@@ -17,8 +17,6 @@ export function parseValue(value: AccessorOrPrimitive): AccessorValue {
 }
 
 export function primitiveToValue(primitive: PrimitiveValue): AccessorValue {
-  // определить из вида примитива значение для аксессора
-
   if (primitive === null) {
     return convertNull();
   }

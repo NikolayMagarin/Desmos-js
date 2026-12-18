@@ -21,6 +21,7 @@ import {
 
 type DesmosApiCallMethodName =
   | 'define'
+  | 'statement'
   | 'variable'
   | 'operator'
   | 'unary'
@@ -40,6 +41,7 @@ const DESMOS_API_CALL_METHOD_NAME_ALIAS: Record<
   string
 > = {
   define: 'df',
+  statement: 'st',
   variable: 'vr',
   unary: 'un',
   operator: 'op',
@@ -121,6 +123,12 @@ export function compile(source: string, filename: string = 'index.ts') {
           this.replace(replaceDesmosConditionalExpression(node));
           break;
 
+        case 'ExpressionStatement':
+          if (isDesmosStatementExpression(node.expression, containsDesmos)) {
+            this.replace(replaceDesmosExpressionStatement(node));
+          }
+          break;
+
         case 'CallExpression':
           if (
             isDesmosFunctionCall(node) ||
@@ -170,7 +178,6 @@ export function compile(source: string, filename: string = 'index.ts') {
         case 'ExportDefaultDeclaration':
         case 'ExportNamedDeclaration':
         case 'ExportSpecifier':
-        case 'ExpressionStatement':
         case 'ForInStatement':
         case 'ForOfStatement':
         case 'ForStatement':
@@ -498,6 +505,88 @@ function replaceDesmosConditionalExpression(node: ConditionalExpression) {
     node.consequent,
     node.alternate,
   ]);
+}
+
+function replaceDesmosExpressionStatement(
+  node: ExpressionStatement,
+): ExpressionStatement {
+  return {
+    type: 'ExpressionStatement',
+    expression: createDesmosApiCall('statement', [node.expression]),
+    directive: null,
+    start: 0,
+    end: 0,
+  };
+}
+
+const DESMOS_STATEMENT_ONLY_METHODS = new Set([
+  'define',
+  'statement',
+  'scoped',
+  'action',
+  'loop',
+]);
+
+function isDesmosStatementExpression(
+  expression: Expression,
+  containsDesmos: Set<Node>,
+): boolean {
+  switch (expression.type) {
+    case 'Identifier':
+      return isDesmosName(expression.name);
+    case 'BinaryExpression':
+    case 'LogicalExpression':
+    case 'UnaryExpression':
+    case 'ConditionalExpression':
+    case 'MemberExpression':
+    case 'ChainExpression':
+    case 'ArrayExpression':
+    case 'ObjectExpression':
+    case 'ParenthesizedExpression':
+    case 'TSAsExpression':
+    case 'TSSatisfiesExpression':
+    case 'TSNonNullExpression':
+      return true;
+    case 'CallExpression':
+      return isDesmosValueCallExpression(expression, containsDesmos);
+    default:
+      return false;
+  }
+}
+
+function isDesmosValueCallExpression(
+  node: CallExpression,
+  containsDesmos: Set<Node>,
+): boolean {
+  if (isDesmosFunctionCall(node)) {
+    return true;
+  }
+
+  if (!isDesmosMemberCallExpression(node)) {
+    return false;
+  }
+
+  const callee = node.callee;
+
+  if (isDesmosApiCall(callee)) {
+    return !DESMOS_STATEMENT_ONLY_METHODS.has(callee.property.name);
+  }
+
+  return containsDesmos.has(callee);
+}
+
+function isDesmosApiCall(node: DesmosMemberExpression): boolean {
+  let object: Expression | null = node.object;
+  while (object && object.type === 'MemberExpression') {
+    object = object.object as Expression;
+  }
+  if (
+    object?.type === 'ParenthesizedExpression' ||
+    object?.type === 'ChainExpression'
+  ) {
+    object = object.expression as Expression;
+  }
+  return object?.type === 'Identifier' && object.name === DESMOS_API_PROVIDER_NAME;
 }
 
 function isDesmosFunctionCall(

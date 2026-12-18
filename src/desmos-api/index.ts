@@ -1,5 +1,5 @@
 import { buildGraph } from './builder/buildGraph';
-import { declareVariable } from './define';
+import { declareStatement, declareVariable } from './define';
 import { binaryExpression } from './expression/binary';
 import { unaryExpression } from './expression/unary';
 import { callExpression } from './expression/call';
@@ -13,6 +13,7 @@ import { math } from './expression/math';
 
 export const desmos = {
   define: declareVariable,
+  statement: declareStatement,
   variable: accessVariable,
   call: callExpression,
   operator: binaryExpression,

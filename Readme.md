@@ -83,6 +83,17 @@ const $f = false;        // 0
 
 Each `const $name = ...` declaration creates an expression in the Desmos expression list. Declaring the same name twice in the same scope is a compile error.
 
+### Unnamed expressions
+
+A standalone expression statement containing a Desmos value creates an unnamed expression (`desmos.statement`):
+
+```js
+$x ** 2 + $y ** 2 == 1;  // equation
+$x > $y;                 // inequality
+```
+
+Statement-only calls such as `desmos.scoped(() => { ... })` are not wrapped.
+
 ### Operators
 
 Supported binary operators (`binary.ts`):
@@ -177,7 +188,7 @@ const $r = $a + 1;
 
 ### Unimplemented / planned API
 
-`desmos.action`, `desmos.loop` are no-ops, and `declareStatement` (unnamed expressions) is not exposed from the frontend yet. See `TODO.md` for the full roadmap.
+`desmos.action`, `desmos.loop` are no-ops. See `TODO.md` for the full roadmap.
 
 ## Known limitations
 

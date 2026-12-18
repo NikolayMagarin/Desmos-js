@@ -7,7 +7,7 @@
 
 ### Выражения и объявления
 
-- [ ] Подключить `declareStatement` (`src/desmos-api/define.ts`): сейчас функция не экспортируется в `desmos` (`src/desmos-api/index.ts`), а `ExpressionStatement` во frontend не преобразуется. Нужно для выражений без имени.
+- [x] Подключить `declareStatement` (`src/desmos-api/define.ts`): сейчас функция не экспортируется в `desmos` (`src/desmos-api/index.ts`), а `ExpressionStatement` во frontend не преобразуется. Нужно для выражений без имени. Реализовано как `desmos.statement` и преобразование `ExpressionStatement` во frontend.
 - [ ] Добавить неявные уравнения и неравенства на основе безымянных выражений (старые идеи `.eq()` / `.lt()` и т.п. адаптировать под текущий API; сейчас сравнения в `binary.ts` дают кусочные выражения, а не условия).
 - [ ] Вернуть встроенные константы `X`, `Y`, `PI`, `E`: после переписывания builder старый `constants.ts` удалён, в новом API констант нет.
 
